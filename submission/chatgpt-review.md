@@ -41,6 +41,9 @@ more.
 | `create_share_link` | false | false | true | Makes a public watch page for a finished film; anyone with the link can view it. The user can revoke the link in Cinely. |
 | `approve_film` | false | true | false | Spends the user's Cinely coins and starts a render that cannot be cancelled. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short. |
 | `discard_preview` | false | true | false | Permanently deletes an unapproved draft. No coins are involved. |
+| `create_song` | false | false | false | Writes and records a song in the user's Cinely account. Nothing is charged; it counts against the account's songs for the day. |
+| `list_songs` | true | false | false | Reads the user's own songs, or the takes of one request. |
+| `create_music_video_preview` | false | false | false | Creates a free draft of a music video for one of the user's songs. Nothing is charged; pictures are taken only from the user's own Cinely account. |
 
 All tools act only inside the signed-in user's Cinely account. Two reach
 the public internet on the user's behalf: `create_share_link`, which
@@ -69,17 +72,17 @@ Run each in a new conversation with Cinely selected.
 - Expected tools: `approve_film`
 - Expected result: ChatGPT asks for confirmation before the call; the request shows the film and the coin amount. After confirming, the card reports the coins charged and that the film is rendering. A few minutes later the card plays the finished video. (The approve button on the card does the same.)
 
-**4. Find earlier films**
+**4. Write and record a song**
 
-- Prompt: `Show me my Cinely films and play the most recent finished one.`
-- Expected tools: `list_films`, `get_film`
-- Expected result: A short list of the account's films with their states, then a card that plays the latest finished film.
+- Prompt: `Write a short, cheerful pop song about paper lanterns floating down a river at night.`
+- Expected tools: `create_song`
+- Expected result: A card says the song is being written and recorded. After a minute or two the same card shows the song (usually two takes) with an audio player. Nothing is charged.
 
-**5. Check the account**
+**5. Preview a music video**
 
-- Prompt: `How many Cinely coins do I have, and how long a film can I make?`
-- Expected tools: `get_account`
-- Expected result: The balance in coins, the plan, and the largest number of scenes the account can make. No prices of coin packs, no purchase link.
+- Prompt (after case 4): `Make a 30-second music video preview for my most recent Cinely song, in an animated style, showing lanterns drifting down a river at night.`
+- Expected tools: `list_songs`, `list_styles`, `create_music_video_preview`
+- Expected result: A film card with four scenes written from the song, the price, the balance and an approve button. Nothing is charged unless it is approved.
 
 ## Negative test cases
 
@@ -103,12 +106,19 @@ portal reads are in `plugin.json` (`extensions.com.openai.review` and
 `.publication`); this file is their commentary. The demo recording's link
 goes there too, as `review.demo_recording_url`.
 
-## Release notes — 0.1.0
+## Release notes — 0.2.0
 
-First release. Make a short film from a story idea: a free preview with the
-script, the characters and the price; approval that spends Cinely coins; the
-finished video in the conversation. Continue a film as a series. See earlier
-films, saved characters and the coin balance.
+First release (0.1.0 was returned for one tool annotation and never
+published). Films as before; songs and music videos added.
+
+## Review history
+
+- 0.1.0, returned 26/11/2026: `create_film_preview` was marked
+  `openWorldHint: false` while it downloaded a character picture from any
+  public link. The tool no longer does that: it takes pictures only from
+  the user's own Cinely account and refuses any other link
+  (`IMAGE_URL_NOT_IN_ACCOUNT`). A picture at a public link goes through
+  `update_preview_character`, which is marked `openWorldHint: true`.
 
 ## Demo recording — shot list
 

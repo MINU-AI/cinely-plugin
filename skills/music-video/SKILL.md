@@ -9,10 +9,6 @@ Cinely writes and records the song, then films a video that follows it.
 The song is free; the video is priced like a film, per 8-second clip, and
 nothing is charged until the user approves its preview.
 
-These tools exist only where Cinely's connector offers them. If
-`create_song` is not among your tools, say that songs and music videos are
-made in the Cinely app or on cinelyai.com, and offer a short film instead.
-
 ## 1. The song
 
 Ask only for what is missing: what the song is about, and how it should
