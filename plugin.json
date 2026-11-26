@@ -24,7 +24,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Cinely",
-        "shortDescription": "Make AI films, songs and music videos",
+        "shortDescription": "AI films, songs, music videos",
         "longDescription": "Cinely turns a story idea into a short film with consistent characters, voices and scenes.\n\nDescribe the story and who is in it. Cinely writes the script and prepares each character, then shows you a preview in the conversation: every scene, every face, and what the film will use from your Cinely balance. Nothing is made until you approve it. Change a scene or a character first if you like. When you approve, the film is rendered in a few minutes and plays right in the chat; it is also saved to your Cinely library on the web and in the app.\n\nYou can also continue a film as a series: the next episode keeps the same look and the same cast.\n\nCinely writes songs too. Say what the song is about and how it should sound, or give your own lyrics: it is recorded in a minute or two and plays in the conversation. From a song Cinely can make a music video, previewed and approved the same way as a film.\n\nYou sign in with your Cinely account. Films, songs, saved characters and balance are the same ones you see in the Cinely app.",
         "developerName": "MINU PTE. LTD.",
         "category": "Creativity",
