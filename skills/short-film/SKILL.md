@@ -20,10 +20,14 @@ Ask only for what is missing, in one message:
 - **The characters**: a name and gender for each, and how each one looks.
   A character from an earlier film (`list_saved_characters`) is cast again
   by its `image_url`; do not describe the looks of a character cast that
-  way. For a picture the user has as a public image link, start the preview
-  with a short description of the character and then give the link to
-  `update_preview_character`: a new film takes only pictures already in the
-  user's Cinely account.
+  way. When the user has their own picture of a character (a photo of
+  themselves, a pet, a drawing), call `upload_character_picture`: the Cinely
+  card lets them choose it from their device, and tells you the `image_url`
+  it got. Say so and end your turn while they choose; a picture attached to
+  the conversation itself does not reach Cinely, so ask them to pick it in
+  the card. A new film takes only pictures already in the user's Cinely
+  account; a picture at a public link goes to `update_preview_character`
+  after the preview is made.
 - **The look**: call `list_styles` once and offer a few styles that suit the
   story, not the whole list. Entries marked `locked` are outside the
   account's plan; do not offer them.

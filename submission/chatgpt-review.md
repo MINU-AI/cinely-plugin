@@ -41,6 +41,8 @@ more.
 | `create_share_link` | false | false | true | Makes a public watch page for a finished film; anyone with the link can view it. The user can revoke the link in Cinely. |
 | `approve_film` | false | true | false | Spends the user's Cinely coins and starts a render that cannot be cancelled. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short. |
 | `discard_preview` | false | true | false | Permanently deletes an unapproved draft. No coins are involved. |
+| `upload_character_picture` | false | false | false | Opens the Cinely card for the user to choose a picture from their own device for a character. The call itself adds nothing. |
+| `save_character_picture` | false | false | false | The card's own tool (`_meta.ui.visibility: ["app"]`), not offered to the model: stores the picture the user chose in the card in their Cinely account. The file comes from the user's device through the card; nothing is fetched from the internet. Checked by its first bytes (JPEG, PNG, WebP), at most 700 KB, 20 a day. |
 | `create_song` | false | false | false | Writes and records a song in the user's Cinely account. Nothing is charged; it counts against the account's songs for the day. |
 | `list_songs` | true | false | false | Reads the user's own songs, or the takes of one request. |
 | `create_music_video_preview` | false | false | false | Creates a free draft of a music video for one of the user's songs. Nothing is charged; pictures are taken only from the user's own Cinely account. |

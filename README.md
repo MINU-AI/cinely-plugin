@@ -62,7 +62,8 @@ in your Cinely library, in the app and on the web.
 | --- | --- |
 | `list_styles` | Styles, genres, prices per scene, and your balance and limits |
 | `get_account` | Your plan and coin balance |
-| `list_saved_characters` | Characters from your earlier films |
+| `list_saved_characters` | Characters from your earlier films, and pictures you added |
+| `upload_character_picture` | Opens a card where you choose a picture from your device for a character |
 | `list_films`, `get_film` | Your films and the state of each one |
 | `create_film_preview` | Writes the script and prepares the cast, free |
 | `update_preview_scene`, `update_preview_character` | Edit a preview, free |

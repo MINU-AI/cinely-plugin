@@ -44,8 +44,9 @@ balance, then ask:
 - **What it shows**: a line or two is enough (`concept`). Without it the
   song's own lyrics decide.
 - **Who is in it**: characters are optional. Each needs a name, a gender
-  and a description of their looks, or the `image_url` of a saved character
-  (`list_saved_characters`).
+  and a description of their looks, the `image_url` of a saved character
+  (`list_saved_characters`), or a picture the user adds from their device
+  (`upload_character_picture`).
 - **The look**: a style from `list_styles`, not one marked `locked`.
 
 Call `create_music_video_preview` with the chosen `song_id`. The singing
