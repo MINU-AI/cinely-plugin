@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cinely",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Turn a story idea into a short AI film without leaving the conversation: Cinely writes the script, casts the characters, shows a preview, and renders the film when you approve it. It also writes songs and makes music videos for them.",
   "author": {
     "name": "Cinely",
@@ -56,7 +56,7 @@
               "description": "Plan and preview a film",
               "prompt": "Make a 2-scene short film in an animated style about an orange cat named Miu who sees snow for the first time. Miu is a fluffy orange cat with blue eyes.",
               "tools_triggered": "list_styles, create_film_preview",
-              "expected_behavior": "A Cinely film card appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in coins, the account's balance and an approve button. The assistant says nothing has been charged."
+              "expected_behavior": "A Cinely film card appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in credits, the account's balance and an approve button. The assistant says nothing has been charged."
             },
             {
               "description": "Preview a film, then rewrite one scene",
@@ -68,7 +68,7 @@
               "description": "Approve the preview from the first case and render the film",
               "prompt": "Approve my latest Cinely film preview and render it.",
               "tools_triggered": "list_films, get_film, approve_film",
-              "expected_behavior": "Run after the first case. The assistant finds the preview and states its price. ChatGPT asks for confirmation before approve_film. After confirming, that number of coins is taken from the account's Cinely balance and the card shows the film rendering; a few minutes later the card plays the finished video. The approve button on the card does the same."
+              "expected_behavior": "Run after the first case. The assistant finds the preview and states its price. ChatGPT asks for confirmation before approve_film. After confirming, that number of credits is taken from the account's Cinely balance and the card shows the film rendering; a few minutes later the card plays the finished video. The approve button on the card does the same."
             },
             {
               "description": "Write and record a song",
@@ -80,7 +80,7 @@
               "description": "Preview a music video for the song from the fourth case",
               "prompt": "Make a 30-second music video preview for my most recent Cinely song, in an animated style, showing lanterns drifting down a river at night.",
               "tools_triggered": "list_songs, list_styles, create_music_video_preview",
-              "expected_behavior": "Run after the fourth case. The assistant finds the song and starts a preview at no charge. Within about a minute a Cinely film card shows four scenes written from the song, the price in coins, the balance and an approve button. Nothing is charged unless the preview is approved."
+              "expected_behavior": "Run after the fourth case. The assistant finds the song and starts a preview at no charge. Within about a minute a Cinely film card shows four scenes written from the song, the price in credits, the balance and an approve button. Nothing is charged unless the preview is approved."
             }
           ],
           "negative": [
@@ -99,10 +99,10 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin sells nothing and processes no payment. A song costs nothing. Rendering a film or a music video uses coins already in the user's Cinely account, and only after the user approves the amount shown. Coins cannot be bought through the plugin; it shows no coin-pack prices and no checkout links."
+        "commerce_description": "The plugin sells nothing and processes no payment. A song costs nothing. Rendering a film or a music video uses credits already in the user's Cinely account, and only after the user approves the amount shown. Credits cannot be bought through the plugin, and it never tells the user where or how to buy or add them: no credit-pack prices, no checkout links, no pointers to the Cinely app or website for credits. When the balance is short it says how many credits are missing and offers a shorter film the balance covers."
       },
       "publication": {
-        "release_notes": "First release. Make a short film from a story idea: a free preview with the script, the characters and the price; approval that uses the coins of your Cinely account; the finished video in the conversation. Give a character the face of a picture from your device. Continue a film as a series. Write and record a song, hear it in the conversation, and make a music video for it. See earlier films, songs, saved characters and the coin balance."
+        "release_notes": "First release. Make a short film from a story idea: a free preview with the script, the characters and the price; approval that uses the credits of your Cinely account; the finished video in the conversation. Give a character the face of a picture from your device. Continue a film as a series. Write and record a song, hear it in the conversation, and make a music video for it. See earlier films, songs, saved characters and the credit balance."
       }
     }
   }

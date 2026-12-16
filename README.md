@@ -51,7 +51,7 @@ Ask for a film in your own words:
 - "Here is my script. Film it as written, in landscape."
 - "Add a second episode to my dragon series: they reach the storm."
 
-Claude tells you the price in coins before anything is made, shows you the
+Claude tells you the price in credits before anything is made, shows you the
 script and the characters as a free preview, and starts the render only
 after you say yes. Rendering takes a few minutes; the finished film stays
 in your Cinely library, in the app and on the web.
@@ -61,22 +61,22 @@ in your Cinely library, in the app and on the web.
 | Tool | What it does |
 | --- | --- |
 | `list_styles` | Styles, genres, prices per scene, and your balance and limits |
-| `get_account` | Your plan and coin balance |
+| `get_account` | Your plan and credit balance |
 | `list_saved_characters` | Characters from your earlier films, and pictures you added |
 | `upload_character_picture` | Opens a card where you choose a picture from your device for a character |
 | `list_films`, `get_film` | Your films and the state of each one |
 | `create_film_preview` | Writes the script and prepares the cast, free |
 | `update_preview_scene`, `update_preview_character` | Edit a preview, free |
-| `approve_film` | Charges the coins and renders the film |
+| `approve_film` | Charges the credits and renders the film |
 | `discard_preview` | Deletes a preview you do not want |
 | `create_share_link` | Makes a public page for a finished film |
 | `create_song`, `list_songs` | Writes and records a song (two takes, free); your songs. |
 | `create_music_video_preview` | Plans a music video for one of your songs and writes its scenes, free. |
 
-## Coins
+## Credits
 
-Films are paid for with the coins of your Cinely account, the same ones the
-app and the website use. A preview is free. Coins are charged once, when you
+Films are paid for with the credits of your Cinely account, the same ones the
+app and the website use. A preview is free. Credits are charged once, when you
 approve a preview, and the amount is the one you were shown.
 
 ## Privacy Policy
@@ -86,7 +86,7 @@ Full policy: <https://www.cinelyai.com/privacy>
 **What is collected.** To make a film, the connector sends Cinely the story
 text, the character names, descriptions and picture links you give in the
 conversation, and the choices you make (style, length, quality). It reads
-from your Cinely account your plan, coin balance, films and saved
+from your Cinely account your plan, credit balance, films and saved
 characters, to show them to you in the chat.
 
 **How it is used and stored.** That data is used to write, preview and
@@ -110,7 +110,7 @@ Claude, which ends the access immediately.
 
 ## Support
 
-Questions about a film, coins or your account: <support@cinelyai.com>.
+Questions about a film, credits or your account: <support@cinelyai.com>.
 Problems with this plugin: open an issue in this repository.
 
 ## License

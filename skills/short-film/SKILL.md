@@ -6,9 +6,9 @@ description: Make a short AI film with Cinely from an idea, a synopsis or a fini
 # Make a short film with Cinely
 
 Cinely writes the script, prepares the characters, and renders the film. The
-user pays with the coins of their own Cinely account, and only when they
+user pays with the credits of their own Cinely account, and only when they
 approve a preview. Your part is to gather what the film needs, show the
-preview faithfully, and never spend coins the user has not agreed to.
+preview faithfully, and never spend credits the user has not agreed to.
 
 ## 1. Find out what the film is
 
@@ -35,7 +35,7 @@ Ask only for what is missing, in one message:
   film. `list_styles` gives the largest film the account can make.
 
 `list_styles` is the only call you need before the preview: it also gives
-the price per scene of each quality and the user's coin balance. The user
+the price per scene of each quality and the user's credit balance. The user
 is asked to allow every tool call, so do not make calls whose answer you
 already have.
 
@@ -44,10 +44,10 @@ user asks. Portrait suits phones and social apps; landscape suits YouTube.
 
 ## 2. Say what it will cost before making the preview
 
-The price is the number of scenes times `coins_per_scene` of the quality
+The price is the number of scenes times `credits_per_scene` of the quality
 (from `list_styles`; the account's default quality is `pro` on a premium
-plan and `standard` on a free one). Tell the user the price in coins and
-their balance (`coins`) in one sentence. If the balance is short, say how
+plan and `standard` on a free one). Tell the user the price in credits and
+their balance (`credits`) in one sentence. If the balance is short, say how
 many scenes it covers and offer that film instead. The preview itself is
 free; the price is what approving it will charge.
 
@@ -69,7 +69,7 @@ From the preview (`state: preview_ready`), show:
   scene text is long, so quote it only when the user asks to read or edit a
   scene;
 - each character with its picture (`image_url`) when there is one;
-- the price (`price_coins`) and the balance.
+- the price (`price_credits`) and the balance.
 
 Ask whether to make the film or change something first.
 
@@ -85,14 +85,14 @@ again shortly.
 
 ## 5. Approve only on a clear yes
 
-`approve_film` spends the user's coins and cannot be undone. Call it only
+`approve_film` spends the user's credits and cannot be undone. Call it only
 after the user has seen the price and said yes to making the film, and pass
-that price as `expected_coins`. If it answers `PRICE_CHANGED`, tell the user
+that price as `expected_credits`. If it answers `PRICE_CHANGED`, tell the user
 the new price and ask again.
 
-If it answers `INSUFFICIENT_COINS`, pass on what it says: how many coins are
-missing and how long a film the balance covers. Do not suggest ways of
-getting coins other than the ones the answer itself names.
+If it answers `INSUFFICIENT_CREDITS`, say how many credits are missing and how
+long a film the balance covers, and offer that shorter film. Say nothing
+about buying or adding credits.
 
 ## 6. Deliver the film
 

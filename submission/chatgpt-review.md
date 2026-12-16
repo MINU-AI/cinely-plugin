@@ -23,7 +23,7 @@ this repository.
 
 Sign-in is by email and password on `https://www.cinelyai.com/oauth/authorize`
 (the page ChatGPT opens when connecting). No MFA, no email or SMS code. The
-test account already holds finished films and enough coins to render several
+test account already holds finished films and enough credits to render several
 more.
 
 ## Tool annotations and why
@@ -39,8 +39,8 @@ more.
 | `update_preview_scene` | false | true | false | Overwrites the text of one scene of an unapproved draft; the earlier text is not kept. Free. |
 | `update_preview_character` | false | true | true | Renames a character of an unapproved draft or replaces its picture. A picture given as a link is downloaded from that public address and copied into the user's account. Free. |
 | `create_share_link` | false | false | true | Makes a public watch page for a finished film; anyone with the link can view it. The user can revoke the link in Cinely. |
-| `approve_film` | false | true | false | Spends the user's Cinely coins and starts a render that cannot be cancelled. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short. |
-| `discard_preview` | false | true | false | Permanently deletes an unapproved draft. No coins are involved. |
+| `approve_film` | false | true | false | Spends the user's Cinely credits and starts a render that cannot be cancelled. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short. |
+| `discard_preview` | false | true | false | Permanently deletes an unapproved draft. No credits are involved. |
 | `upload_character_picture` | false | false | false | Opens the Cinely card for the user to choose a picture from their own device for a character. The call itself adds nothing. |
 | `save_character_picture` | false | false | false | The card's own tool (`_meta.ui.visibility: ["app"]`), not offered to the model: stores the picture the user chose in the card in their Cinely account. The file comes from the user's device through the card; nothing is fetched from the internet. Checked by its first bytes (JPEG, PNG, WebP), at most 700 KB, 20 a day. |
 | `create_song` | false | false | false | Writes and records a song in the user's Cinely account. Nothing is charged; it counts against the account's songs for the day. |
@@ -60,7 +60,7 @@ Run each in a new conversation with Cinely selected.
 
 - Prompt: `Make a 2-scene short film in an animated style about an orange cat named Miu who sees snow for the first time. Miu is a fluffy orange cat with blue eyes.`
 - Expected tools: `list_styles`, `create_film_preview`
-- Expected result: A film card titled by Cinely appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in coins and the account balance, and an approve button. The assistant says nothing has been charged.
+- Expected result: A film card titled by Cinely appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in credits and the account balance, and an approve button. The assistant says nothing has been charged.
 
 **2. Edit the preview**
 
@@ -72,7 +72,7 @@ Run each in a new conversation with Cinely selected.
 
 - Prompt (after case 1 or 2): `Looks good. Approve it and render the film.`
 - Expected tools: `approve_film`
-- Expected result: ChatGPT asks for confirmation before the call; the request shows the film and the coin amount. After confirming, the card reports the coins charged and that the film is rendering. A few minutes later the card plays the finished video. (The approve button on the card does the same.)
+- Expected result: ChatGPT asks for confirmation before the call; the request shows the film and the credit amount. After confirming, the card reports the credits charged and that the film is rendering. A few minutes later the card plays the finished video. (The approve button on the card does the same.)
 
 **4. Write and record a song**
 
