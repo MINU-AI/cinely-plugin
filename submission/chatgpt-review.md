@@ -46,10 +46,10 @@ more.
 | `create_song` | false | false | false | Writes and records a song in the user's Cinely account. Nothing is charged; it counts against the account's songs for the day. |
 | `list_songs` | true | false | false | Reads the user's own songs, or the takes of one request. |
 | `create_music_video_preview` | false | false | false | Creates a free draft of a music video for one of the user's songs. Nothing is charged; pictures are taken only from the user's own Cinely account. |
-| `create_images` | false | false | false | Draws the characters and places of a film made piece by piece, into a project of the user's Cinely account, with the account's free pictures of the day. It never charges: a picture beyond the free ones waits with its price. A picture to draw from is taken only from the user's own Cinely account. |
-| `create_videos` | false | false | false | Writes the clips of such a film into the project and prices them. Nothing is made and nothing is charged. |
+| `create_images` | false | false | false | Draws the characters and places of a film made piece by piece, into a project of the user's Cinely account, with the account's free pictures of the day. It never charges: a picture beyond the free ones waits with its price. A picture to draw from is taken only from the user's own Cinely account. A picture drawn again under the same name is a new version: the earlier one is kept and answered (`earlier_versions`), and clips already made do not change. |
+| `create_videos` | false | false | false | Writes the clips of such a film into the project and prices them. Nothing is made and nothing is charged. The video of an earlier version of a clip is kept (`earlier_versions`). |
 | `approve_pieces` | false | true | false | Spends the user's Cinely credits on the pieces that wait and starts making them, which cannot be undone. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short; a piece that cannot be made is refunded. |
-| `join_film` | false | false | false | Puts the clips the user already has together into a film of their library, in another order, without one of them, or with one of their songs. Free, and can be done again. |
+| `join_film` | false | false | false | Puts the clips the user already has together into a film of their library, in another order, without one of them, or with one of their songs. Free. Every clip and song is kept, so the film can be put back as it was. |
 | `get_project` | true | false | false | Reads one of the user's own projects: its pictures, clips, prices and finished film. |
 
 All tools act only inside the signed-in user's Cinely account. Two reach
@@ -116,11 +116,17 @@ goes there too, as `review.demo_recording_url`.
 
 ## Release notes — 0.3.0
 
-Not submitted. A film can be made piece by piece (`create_images`,
+A film can be made piece by piece (`create_images`,
 `create_videos`, `approve_pieces`, `join_film`, `get_project`), on a card of
 its own. The server shows these tools to ChatGPT only once
 `MCP_PIECES_HOSTS` names it: that changes the tool list OpenAI scanned, so
-turn it on when this version is submitted, not while 0.2.x is in review.
+keep the tools as they are while this version is in review.
+
+Prepared for submission on 2026-12-17, after the review of 0.2.1 was
+cancelled. The portal's first scan took `create_images` and `join_film` for
+destructive, because a picture drawn again could no longer be reached: the
+server has answered the earlier versions since, and the second scan had no
+findings. The description on the listing must not speak of prices.
 
 ## Release notes — 0.2.0
 
