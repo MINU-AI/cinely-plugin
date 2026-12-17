@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cinely",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Turn a story idea into a short AI film without leaving the conversation: Cinely writes the script, casts the characters, shows a preview, and renders the film when you approve it. It also writes songs and makes music videos for them.",
   "author": {
     "name": "Cinely",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "Cinely",
         "shortDescription": "AI films, songs, music videos",
-        "longDescription": "Cinely turns a story idea into a short film with consistent characters, voices and scenes.\n\nDescribe the story and who is in it; a character can have the face of a picture you choose from your device. Cinely writes the script and prepares each character, then shows you a preview in the conversation: every scene, every face, and what the film will use from your Cinely balance. Nothing is made until you approve it. Change a scene or a character first if you like. When you approve, the film is rendered in a few minutes and plays right in the chat; it is also saved to your Cinely library on the web and in the app.\n\nYou can also continue a film as a series: the next episode keeps the same look and the same cast.\n\nCinely writes songs too. Say what the song is about and how it should sound, or give your own lyrics: it is recorded in a minute or two and plays in the conversation. From a song Cinely can make a music video, previewed and approved the same way as a film.\n\nYou sign in with your Cinely account. Films, songs, saved characters and balance are the same ones you see in the Cinely app.",
+        "longDescription": "Cinely turns a story idea into a short film with consistent characters, voices and scenes.\n\nDescribe the story and who is in it; a character can have the face of a picture you choose from your device. Cinely writes the script and prepares each character, then shows you a preview in the conversation: every scene, every face, and what the film will use from your Cinely balance. Nothing is made until you approve it. Change a scene or a character first if you like. When you approve, the film is rendered in a few minutes and plays right in the chat; it is also saved to your Cinely library on the web and in the app.\n\nOr make the film piece by piece: see each character and each place drawn, read every clip with its price, approve them together, and later change a single clip without making the others again.\n\nYou can also continue a film as a series: the next episode keeps the same look and the same cast.\n\nCinely writes songs too. Say what the song is about and how it should sound, or give your own lyrics: it is recorded in a minute or two and plays in the conversation. From a song Cinely can make a music video, previewed and approved the same way as a film.\n\nYou sign in with your Cinely account. Films, songs, saved characters and balance are the same ones you see in the Cinely app.",
         "developerName": "MINU PTE. LTD.",
         "category": "Creativity",
         "capabilities": [
@@ -59,10 +59,10 @@
               "expected_behavior": "A Cinely film card appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in credits, the account's balance and an approve button. The assistant says nothing has been charged."
             },
             {
-              "description": "Preview a film, then rewrite one scene",
-              "prompt": "Make a 2-scene animated short film about a small blue robot named Bolt who learns to paint. Bolt is a small round blue robot with one big eye. When the preview is ready, change scene 2 so Bolt paints a sunflower.",
-              "tools_triggered": "list_styles, create_film_preview, update_preview_scene",
-              "expected_behavior": "A preview with two scenes and the character Bolt is created at no charge. Scene 2 is then rewritten so Bolt paints a sunflower; ChatGPT asks for confirmation before the rewrite, because it overwrites the scene. The assistant confirms the change and that the preview is still free."
+              "description": "Draw a character and price a clip, piece by piece",
+              "prompt": "With Cinely, draw a character for my film first: Bolt, a small round blue robot with one big eye, in a 3D animated style. Then write one 8-second clip where Bolt paints a sunflower in a sunny studio, and tell me what it costs.",
+              "tools_triggered": "create_images, create_videos",
+              "expected_behavior": "A Cinely project card appears and shows Bolt drawn, within about a minute and at no charge while the account has free pictures left for the day. The clip is then written and priced: the card shows its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves; after approval the clip is made in a few minutes and plays in the card."
             },
             {
               "description": "Approve the preview from the first case and render the film",
@@ -102,7 +102,7 @@
         "commerce_description": "The plugin sells nothing and processes no payment. A song costs nothing. Rendering a film or a music video uses credits already in the user's Cinely account, and only after the user approves the amount shown. Credits cannot be bought through the plugin, and it never tells the user where or how to buy or add them: no credit-pack prices, no checkout links, no pointers to the Cinely app or website for credits. When the balance is short it says how many credits are missing and offers a shorter film the balance covers."
       },
       "publication": {
-        "release_notes": "First release. Make a short film from a story idea: a free preview with the script, the characters and the price; approval that uses the credits of your Cinely account; the finished video in the conversation. Give a character the face of a picture from your device. Continue a film as a series. Write and record a song, hear it in the conversation, and make a music video for it. See earlier films, songs, saved characters and the credit balance."
+        "release_notes": "First release. Make a short film from a story idea: a free preview with the script, the characters and the price; approval that uses the credits of your Cinely account; the finished video in the conversation. Give a character the face of a picture from your device. Or make a film piece by piece: each character and place drawn, each clip priced and approved, and a single clip changed without making the others again. Continue a film as a series. Write and record a song, hear it in the conversation, and make a music video for it. See earlier films, songs, saved characters and the credit balance."
       }
     }
   }

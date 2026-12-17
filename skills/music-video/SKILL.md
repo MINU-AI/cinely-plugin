@@ -9,6 +9,10 @@ Cinely writes and records the song, then films a video that follows it.
 The song is free; the video is priced like a film, per 8-second clip, and
 nothing is charged until the user approves its preview.
 
+When `create_images` and `create_videos` are among the tools and the user
+wants to decide what each clip shows, make the song as below and the video
+with the `film-by-pieces` skill.
+
 ## 1. The song
 
 Ask only for what is missing: what the song is about, and how it should

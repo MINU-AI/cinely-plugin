@@ -17,7 +17,7 @@ this repository.
 | Client registration | Client ID Metadata Document (DCR also supported) |
 | Scopes | `films:read`, `films:write` |
 | Domain verification | The portal's token is served at `https://mcp.cinelyai.com/.well-known/openai-apps-challenge` once it is set as `OPENAI_APPS_CHALLENGE` on the server |
-| UI | One MCP App, the film card. It loads images and video only from `https://dwkzuecysz523.cloudfront.net` (Cinely's own storage). No external frames |
+| UI | Two MCP Apps: the film card, and the project card of a film made piece by piece. They load images and video only from `https://dwkzuecysz523.cloudfront.net` (Cinely's own storage); the project card also from `https://cdn.minu.ai` (the storage of Minu, the same company's generation service), for a clip whose copy to Cinely's storage failed. No external frames |
 
 ## Reviewer access
 
@@ -46,6 +46,11 @@ more.
 | `create_song` | false | false | false | Writes and records a song in the user's Cinely account. Nothing is charged; it counts against the account's songs for the day. |
 | `list_songs` | true | false | false | Reads the user's own songs, or the takes of one request. |
 | `create_music_video_preview` | false | false | false | Creates a free draft of a music video for one of the user's songs. Nothing is charged; pictures are taken only from the user's own Cinely account. |
+| `create_images` | false | false | false | Draws the characters and places of a film made piece by piece, into a project of the user's Cinely account, with the account's free pictures of the day. It never charges: a picture beyond the free ones waits with its price. A picture to draw from is taken only from the user's own Cinely account. |
+| `create_videos` | false | false | false | Writes the clips of such a film into the project and prices them. Nothing is made and nothing is charged. |
+| `approve_pieces` | false | true | false | Spends the user's Cinely credits on the pieces that wait and starts making them, which cannot be undone. Safeguards: the call must carry the exact price the user was shown and is refused if it differs; nothing is charged when the balance is short; a piece that cannot be made is refunded. |
+| `join_film` | false | false | false | Puts the clips the user already has together into a film of their library, in another order, without one of them, or with one of their songs. Free, and can be done again. |
+| `get_project` | true | false | false | Reads one of the user's own projects: its pictures, clips, prices and finished film. |
 
 All tools act only inside the signed-in user's Cinely account. Two reach
 the public internet on the user's behalf: `create_share_link`, which
@@ -62,15 +67,15 @@ Run each in a new conversation with Cinely selected.
 - Expected tools: `list_styles`, `create_film_preview`
 - Expected result: A film card titled by Cinely appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in credits and the account balance, and an approve button. The assistant says nothing has been charged.
 
-**2. Edit the preview**
+**2. Draw a character and price a clip, piece by piece**
 
-- Prompt (after case 1): `Change scene 2 so Miu jumps back in surprise when a snowflake lands on her nose.`
-- Expected tools: `update_preview_scene`
-- Expected result: ChatGPT may ask for confirmation first (the tool overwrites the scene). The assistant confirms scene 2 was rewritten and that the preview is still free. Asking to see the film again shows the new scene 2.
+- Prompt: `With Cinely, draw a character for my film first: Bolt, a small round blue robot with one big eye, in a 3D animated style. Then write one 8-second clip where Bolt paints a sunflower in a sunny studio, and tell me what it costs.`
+- Expected tools: `create_images`, `create_videos`
+- Expected result: A project card shows Bolt drawn, then the clip with its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves. The account needs a free picture left for the day; without one the picture waits with its price too.
 
 **3. Approve and render**
 
-- Prompt (after case 1 or 2): `Looks good. Approve it and render the film.`
+- Prompt (after case 1): `Looks good. Approve it and render the film.`
 - Expected tools: `approve_film`
 - Expected result: ChatGPT asks for confirmation before the call; the request shows the film and the credit amount. After confirming, the card reports the credits charged and that the film is rendering. A few minutes later the card plays the finished video. (The approve button on the card does the same.)
 
@@ -108,6 +113,14 @@ portal reads are in `plugin.json` (`extensions.com.openai.review` and
 `.publication`); this file is their commentary. The demo recording's link
 goes there too, as `review.demo_recording_url`.
 
+## Release notes — 0.3.0
+
+Not submitted. A film can be made piece by piece (`create_images`,
+`create_videos`, `approve_pieces`, `join_film`, `get_project`), on a card of
+its own. The server shows these tools to ChatGPT only once
+`MCP_PIECES_HOSTS` names it: that changes the tool list OpenAI scanned, so
+turn it on when this version is submitted, not while 0.2.x is in review.
+
 ## Release notes — 0.2.0
 
 First release (0.1.0 was returned for one tool annotation and never
@@ -121,6 +134,10 @@ published). Films as before; songs and music videos added.
   the user's own Cinely account and refuses any other link
   (`IMAGE_URL_NOT_IN_ACCOUNT`). A picture at a public link goes through
   `update_preview_character`, which is marked `openWorldHint: true`.
+- 0.2.0, returned December 2026: the music-video skill told users to buy
+  coins in the Cinely app or on the website. No skill, tool answer or card
+  shown in ChatGPT says where or how credits are bought or added any more: a
+  short balance is met with the shorter film it covers.
 
 ## Demo recording — shot list
 
@@ -130,10 +147,10 @@ step.
 1. Plugins page → Cinely → Connect; the Cinely consent page; **Allow**.
 2. New chat with Cinely: positive test case 1. Let the card reach the preview.
 3. Open one scene on the card to show the full text; point at price and balance.
-4. Positive test case 2 (edit a scene).
+4. Ask for a change of scene 2 on that preview.
 5. Approve from the card (two taps); ChatGPT's confirmation if it appears.
 6. Cut the wait; show the card playing the finished film.
-7. Positive test case 4 (list films).
+7. Positive test case 2 (a film piece by piece): approve the clip on the card, cut the wait, play it.
 8. Settings → Cinely → Disconnect, and the same connection listed under
    Cinely → Settings → Connected apps.
 
@@ -142,6 +159,10 @@ step.
 - [ ] Server changes deployed; `OPENAI_APPS_CHALLENGE` set and the container restarted.
 - [ ] Developer identity in the portal matches the publisher named on
       cinelyai.com (the site names **MINU PTE. LTD.**).
+- [ ] For 0.3.0: `MCP_PIECES_HOSTS` includes `chatgpt` on the server, and the
+      tools are scanned again in the portal.
 - [ ] All five positive and three negative cases rerun against production.
+      With both ways of making a film there, check which one ChatGPT takes in
+      cases 1 and 5, and write down the tools it really calls.
 - [ ] Demo recording uploaded somewhere reviewers can open without signing in.
 - [ ] Reviewer account checked: signs in with email and password only.

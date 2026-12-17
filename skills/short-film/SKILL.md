@@ -10,6 +10,10 @@ user pays with the credits of their own Cinely account, and only when they
 approve a preview. Your part is to gather what the film needs, show the
 preview faithfully, and never spend credits the user has not agreed to.
 
+When `create_images` and `create_videos` are among the tools and the user
+wants a say in each picture and each clip, or wants a single clip, follow
+the `film-by-pieces` skill instead.
+
 ## 1. Find out what the film is
 
 Ask only for what is missing, in one message:

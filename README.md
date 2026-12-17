@@ -13,8 +13,8 @@ The plugin has two parts:
   `https://mcp.cinelyai.com/mcp` that you sign in to with your Cinely
   account;
 - **skills** that teach Claude how to run a film from idea to finished
-  video, and a song to its music video: `short-film`, `series-episode`
-  and `music-video`.
+  video, and a song to its music video: `short-film`, `film-by-pieces`,
+  `series-episode` and `music-video`.
 
 ## Install
 
@@ -50,6 +50,8 @@ Ask for a film in your own words:
   bottle. Anime style, four scenes."
 - "Here is my script. Film it as written, in landscape."
 - "Add a second episode to my dragon series: they reach the storm."
+- "Draw my two characters first, then film them in three clips. I want to
+  see each one."
 
 Claude tells you the price in credits before anything is made, shows you the
 script and the characters as a free preview, and starts the render only
@@ -70,6 +72,11 @@ in your Cinely library, in the app and on the web.
 | `approve_film` | Charges the credits and renders the film |
 | `discard_preview` | Deletes a preview you do not want |
 | `create_share_link` | Makes a public page for a finished film |
+| `create_images` | Draws the characters and places of a film made piece by piece, with the free pictures of the day |
+| `create_videos` | Writes and prices its clips, free |
+| `approve_pieces` | Charges the credits and makes what you approved |
+| `join_film` | Puts the clips together again: another order, a clip left out, a song over it. Free |
+| `get_project` | Every picture and clip of it, with its state and price |
 | `create_song`, `list_songs` | Writes and records a song (two takes, free); your songs. |
 | `create_music_video_preview` | Plans a music video for one of your songs and writes its scenes, free. |
 
@@ -77,7 +84,9 @@ in your Cinely library, in the app and on the web.
 
 Films are paid for with the credits of your Cinely account, the same ones the
 app and the website use. A preview is free. Credits are charged once, when you
-approve a preview, and the amount is the one you were shown.
+approve a preview, and the amount is the one you were shown. In a film made
+piece by piece you approve the clips the same way, a changed clip is the only
+one charged again, and a clip that cannot be made costs nothing.
 
 ## Privacy Policy
 
