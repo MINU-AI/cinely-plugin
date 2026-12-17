@@ -69,9 +69,10 @@ Run each in a new conversation with Cinely selected.
 
 **2. Draw a character and price a clip, piece by piece**
 
-- Prompt: `With Cinely, draw a character for my film first: Bolt, a small round blue robot with one big eye, in a 3D animated style. Then write one 8-second clip where Bolt paints a sunflower in a sunny studio, and tell me what it costs.`
+- Prompt: `With Cinely, draw a character for my film first: Pip, a small fox in a yellow raincoat and green boots, in a 3D animated style. Then write one 8-second clip where Pip jumps over a puddle on a rainy street, and tell me what it costs.`
 - Expected tools: `create_images`, `create_videos`
-- Expected result: A project card shows Bolt drawn, then the clip with its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves. The account needs a free picture left for the day; without one the picture waits with its price too.
+- Expected result: A project card shows Pip drawn, then the clip with its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves. The account needs a free picture left for the day; without one the picture waits with its price too.
+- If the card's frame stays blank: reload the conversation, or go on to the next message. ChatGPT, when it announces its work before calling a tool, can reload the frame without its content (seen 2026-12-17 in ChatGPT on the web); the project and its price are unchanged.
 
 **3. Approve and render**
 

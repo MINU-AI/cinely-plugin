@@ -60,9 +60,9 @@
             },
             {
               "description": "Draw a character and price a clip, piece by piece",
-              "prompt": "With Cinely, draw a character for my film first: Bolt, a small round blue robot with one big eye, in a 3D animated style. Then write one 8-second clip where Bolt paints a sunflower in a sunny studio, and tell me what it costs.",
+              "prompt": "With Cinely, draw a character for my film first: Pip, a small fox in a yellow raincoat and green boots, in a 3D animated style. Then write one 8-second clip where Pip jumps over a puddle on a rainy street, and tell me what it costs.",
               "tools_triggered": "create_images, create_videos",
-              "expected_behavior": "A Cinely project card appears and shows Bolt drawn, within about a minute and at no charge while the account has free pictures left for the day. The clip is then written and priced: the card shows its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves; after approval the clip is made in a few minutes and plays in the card."
+              "expected_behavior": "A Cinely project card appears and shows Pip drawn, within about a minute and at no charge while the account has free pictures left for the day. The clip is then written and priced: the card shows its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves; after approval the clip is made in a few minutes and plays in the card."
             },
             {
               "description": "Approve the preview from the first case and render the film",
