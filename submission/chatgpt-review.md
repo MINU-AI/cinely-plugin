@@ -128,6 +128,15 @@ that is a change to a scanned tool, and the reason this is a version to
 review. Test case 1 now expects `create_images` and `create_videos`; case 2
 is the film Cinely writes, and case 3 approves it.
 
+`mcp.json` now declares the sign-in the portal already applied from the
+server's own metadata (authorization, token, registration and revocation
+addresses, resource, scopes, OpenID settings). The portal refuses an OAuth
+server without `authorizationUrl` and `tokenUrl` since the end of December
+2026, and a package that declares only those two is read as removing the
+rest: an auth change, which makes signed-in users connect again when it is
+published. Before uploading a package, open the MCP tab's "new
+configuration detected" note and make sure it lists no difference.
+
 ## Release notes — 0.3.0
 
 A film can be made piece by piece (`create_images`,

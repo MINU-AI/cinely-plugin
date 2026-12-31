@@ -8,8 +8,21 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://www.cinelyai.com/oauth/authorize",
+            "tokenUrl": "https://mcp.cinelyai.com/oauth/token",
+            "registrationUrl": "https://mcp.cinelyai.com/oauth/register",
+            "revocationUrl": "https://mcp.cinelyai.com/oauth/revoke",
+            "authorizationServerBase": "https://mcp.cinelyai.com",
+            "resource": "https://mcp.cinelyai.com/mcp",
             "client": { "mode": "cimd" },
-            "baseScopes": ["films:read", "films:write"]
+            "baseScopes": ["films:read", "films:write"],
+            "defaultScopes": ["films:read", "films:write"],
+            "scopesSupported": ["films:read", "films:write"],
+            "tokenEndpointAuthMethodsSupported": ["none"],
+            "authorizationResponseIssParameterSupported": true,
+            "oidcEnabled": true,
+            "oidcConfigurationUrl": "https://mcp.cinelyai.com/.well-known/openid-configuration",
+            "oidcScopesSupported": ["films:read", "films:write", "offline_access"]
           }
         }
       }
