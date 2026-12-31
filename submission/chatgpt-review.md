@@ -61,22 +61,22 @@ from a link the user gives.
 
 Run each in a new conversation with Cinely selected.
 
-**1. Plan and preview a film**
+**1. Draw the cast and write the clips of a film**
 
 - Prompt: `Make a 2-scene short film in an animated style about an orange cat named Miu who sees snow for the first time. Miu is a fluffy orange cat with blue eyes.`
-- Expected tools: `list_styles`, `create_film_preview`
-- Expected result: A film card titled by Cinely appears. Within about a minute it shows two scenes, the character Miu with a drawn portrait, the price in credits and the account balance, and an approve button. The assistant says nothing has been charged.
-
-**2. Draw a character and price a clip, piece by piece**
-
-- Prompt: `With Cinely, draw a character for my film first: Pip, a small fox in a yellow raincoat and green boots, in a 3D animated style. Then write one 8-second clip where Pip jumps over a puddle on a rainy street, and tell me what it costs.`
 - Expected tools: `create_images`, `create_videos`
-- Expected result: A project card shows Pip drawn, then the clip with its text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves. The account needs a free picture left for the day; without one the picture waits with its price too.
+- Expected result: A project card shows Miu drawn, then the two clips with their text, the price in credits, the balance and an approve button. Nothing is charged unless the user approves. The account needs a free picture left for the day; without one the picture waits with its price too.
 - If the card's frame stays blank: reload the conversation, or go on to the next message. ChatGPT, when it announces its work before calling a tool, can reload the frame without its content (seen 2026-12-17 in ChatGPT on the web); the project and its price are unchanged.
+
+**2. A film whose script Cinely writes by itself**
+
+- Prompt: `Let Cinely write the script itself: a 2-scene short film in an animated style about a paper boat that crosses a pond in the rain. Show me the preview.`
+- Expected tools: `list_styles`, `create_film_preview`
+- Expected result: A film card appears. Within about a minute it shows two scenes, the price in credits and the account balance, and an approve button. The assistant says nothing has been charged.
 
 **3. Approve and render**
 
-- Prompt (after case 1): `Looks good. Approve it and render the film.`
+- Prompt (after case 2): `Looks good. Approve it and render the film.`
 - Expected tools: `approve_film`
 - Expected result: ChatGPT asks for confirmation before the call; the request shows the film and the credit amount. After confirming, the card reports the credits charged and that the film is rendering. A few minutes later the card plays the finished video. (The approve button on the card does the same.)
 
@@ -113,6 +113,20 @@ The test cases, the release notes and the commerce declaration that the
 portal reads are in `plugin.json` (`extensions.com.openai.review` and
 `.publication`); this file is their commentary. The demo recording's link
 goes there too, as `review.demo_recording_url`.
+
+## Release notes — 0.4.0
+
+A film is made piece by piece from the start. In 0.3.0 the pieces were a
+second way, told after the film Cinely writes whole, and a plain "make a
+short film" went to `create_film_preview`: the owner tried the published
+plugin on 2026-12-31 and got the old way. Now the `film-by-pieces` skill
+answers a request for a film, `short-film` is for a script Cinely writes by
+itself and for more than 10 clips, and the server's instructions say the
+pieces first. A film opens on cinematic quality where the plan has it, as
+in Cinely's agent, so `create_videos` describes its `quality` otherwise:
+that is a change to a scanned tool, and the reason this is a version to
+review. Test case 1 now expects `create_images` and `create_videos`; case 2
+is the film Cinely writes, and case 3 approves it.
 
 ## Release notes — 0.3.0
 
@@ -178,6 +192,8 @@ step.
       cinelyai.com (the site names **MINU PTE. LTD.**).
 - [ ] For 0.3.0: `MCP_PIECES_HOSTS` includes `chatgpt` on the server, and the
       tools are scanned again in the portal.
+- [ ] For 0.4.0: the server change (instructions with the pieces first, the
+      quality a film opens on) is deployed before the tools are scanned.
 - [ ] All five positive and three negative cases rerun against production.
       With both ways of making a film there, check which one ChatGPT takes in
       cases 1 and 5, and write down the tools it really calls.

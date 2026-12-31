@@ -57,10 +57,14 @@ Ask for a film in your own words:
 - "Draw my two characters first, then film them in three clips. I want to
   see each one."
 
-The assistant tells you the price in credits before anything is made, shows you the
-script and the characters as a free preview, and starts the render only
-after you say yes. Rendering takes a few minutes; the finished film stays
-in your Cinely library, in the app and on the web.
+A film is made piece by piece, the way Cinely's own agent makes one: the
+assistant has each character and place drawn, writes every clip for you to
+read, tells you the price in credits, and makes the clips only after you
+say yes. They are put together into one film in a few minutes, and you can
+change a single clip afterwards without making the others again. Ask that
+Cinely write the script itself and you get the whole film as one preview
+to approve instead. The finished film stays in your Cinely library, in the
+app and on the web.
 
 ## What it can do
 

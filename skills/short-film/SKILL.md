@@ -1,18 +1,19 @@
 ---
 name: short-film
-description: Make a short AI film with Cinely from an idea, a synopsis or a finished script. Use when the user asks for a short film, movie, video story, animated story or cinematic clip with characters and a plot, or asks to turn a story into a video.
+description: Have Cinely write the script of a short film by itself and film it whole, from an idea, a synopsis or a finished script. Use when the user asks that Cinely write the script itself, wants a film of more than 10 clips, or when the Cinely tools create_images and create_videos are not there. For any other film, the film-by-pieces skill comes first.
 ---
 
-# Make a short film with Cinely
+# A film Cinely writes by itself
 
 Cinely writes the script, prepares the characters, and renders the film. The
 user pays with the credits of their own Cinely account, and only when they
 approve a preview. Your part is to gather what the film needs, show the
 preview faithfully, and never spend credits the user has not agreed to.
 
-When `create_images` and `create_videos` are among the tools and the user
-wants a say in each picture and each clip, or wants a single clip, follow
-the `film-by-pieces` skill instead.
+When `create_images` and `create_videos` are among the tools, a film is
+made piece by piece: follow the `film-by-pieces` skill. Come here only when
+the user asks that Cinely write the script by itself, or for a film of more
+than 10 clips.
 
 ## 1. Find out what the film is
 
@@ -49,8 +50,9 @@ user asks. Portrait suits phones and social apps; landscape suits YouTube.
 ## 2. Say what it will cost before making the preview
 
 The price is the number of scenes times `credits_per_scene` of the quality
-(from `list_styles`; the account's default quality is `pro` on a premium
-plan and `standard` on a free one). Tell the user the price in credits and
+(from `list_styles`; a film opens on `cinematic` quality on a premium
+plan and on `standard` on a free one, as in the Cinely app; a user who
+wants the lower price can ask for `standard`). Tell the user the price in credits and
 their balance (`credits`) in one sentence. If the balance is short, say how
 many scenes it covers and offer that film instead. The preview itself is
 free; the price is what approving it will charge.

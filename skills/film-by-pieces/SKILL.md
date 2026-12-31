@@ -1,6 +1,6 @@
 ---
 name: film-by-pieces
-description: Make a film with Cinely one picture and one clip at a time, so the user sees each character, each place and each clip, and changes only the one they want changed. Use when the user wants a short film, an advert, a single clip or a music video and a say in every scene, asks to draw a character or a place first, or asks to change one clip of a film made this way. Needs the Cinely tools create_images and create_videos.
+description: Make a film with Cinely piece by piece, which is how a film is made whenever the Cinely tools create_images and create_videos are there. Each character and place is drawn, each clip is written, priced and approved, and one clip can be changed without making the others again. Use when the user asks for a short film, a movie, a video story, an animated story, an advert, a single clip or a cinematic clip, wants a story turned into a video, asks to draw a character or a place first, or asks to change one clip of a film made this way.
 ---
 
 # Make a film piece by piece with Cinely
@@ -10,16 +10,21 @@ Cinely makes each picture and each clip and puts them together. The user
 pays with the credits of their own Cinely account, only for the pieces they
 approved, and a piece that cannot be made costs nothing.
 
+This is the way a film is made with Cinely, the same way Cinely's own agent
+makes one. Do not ask the user to choose between this and a film Cinely
+writes whole: start here.
+
 If `create_images` and `create_videos` are not among the tools, this way is
 not open on this connection: follow the `short-film` or `music-video` skill
-instead. Those are also right for a film whose script Cinely should write,
-for an episode of a series, and for a film of more than 10 clips.
+instead. `short-film` is also right when the user asks that Cinely write
+the script by itself and for a film of more than 10 clips, and
+`series-episode` for an episode of a series.
 
 ## 1. Agree on the film
 
 Ask only for what is missing, in one message: the story, who is in it, the
-look, and how long. A clip is 8 seconds; three or four clips make a good
-first film, ten are the most. Then write the story as a short list, one
+look, and how long. A clip is about 8 seconds; three or four clips make a
+good first film, ten are the most. Then write the story as a short list, one
 line per clip, and go on: the user corrects it as they see it.
 
 Portrait suits phones and is the default; landscape suits YouTube.
@@ -70,8 +75,13 @@ Write what is seen, not what it means: "her hands shake as she folds the
 letter", not "she is heartbroken". Do not name real people, brands or the
 characters of other films.
 
-`cinematic` quality allows clips of 3 to 15 seconds and more voices in one
-clip. Offer it only when the account's plan includes it.
+A film opens on `cinematic` quality where the account's plan includes it:
+a clip is then 3 to 15 seconds, as long as what happens in it needs
+(`seconds`), and more than one character can speak in it. On any other
+account it is `standard`: clips of 8 seconds with one speaking voice.
+Leave `quality` out unless the user asks for one; the answer says which
+quality the clips have, and the price follows it. A user who wants the
+lower price can ask for `standard`.
 
 ## 4. Approve only on a clear yes
 
