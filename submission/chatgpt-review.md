@@ -122,6 +122,16 @@ its own. The server shows these tools to ChatGPT only once
 `MCP_PIECES_HOSTS` names it: that changes the tool list OpenAI scanned, so
 keep the tools as they are while this version is in review.
 
+**Approved and published.** OpenAI approved 0.3.0 and the owner published it
+in December 2026 (seen in the portal on 2026-12-31: "Published", publicly
+listed, 21 tools). The listing is
+<https://chatgpt.com/plugins/plugin_asdk_app_6af70b2762648191aa1a74900f1c41ee>,
+and cinelyai.com/mcp installs from it in one click. The published version
+answers for the tools OpenAI scanned: a tool added, removed or described
+otherwise on the server (the host switches `MCP_PIECES_HOSTS`,
+`MCP_MUSIC_HOSTS` and `MCP_UPLOAD_HOSTS` do that too) is a new version to
+upload and have reviewed, not a quiet change.
+
 Prepared for submission on 2026-12-17, after the review of 0.2.1 was
 cancelled. The portal's first scan took `create_images` and `join_film` for
 destructive, because a picture drawn again could no longer be reached: the

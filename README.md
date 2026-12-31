@@ -1,22 +1,26 @@
-# Cinely for Claude
+# Cinely for Claude and ChatGPT
 
 Make short AI films and series from a conversation. Describe a story, and
 [Cinely](https://www.cinelyai.com) writes the script, prepares the
 characters, shows you a preview, and renders the film when you approve it.
 
-> **Status:** the connector at `mcp.cinelyai.com` is being rolled out and is
-> not open to everyone yet. This note is removed at launch.
+Cinely is open to everyone with a Cinely account, in Claude and in ChatGPT.
 
 The plugin has two parts:
 
 - the **Cinely connector**, a remote MCP server at
   `https://mcp.cinelyai.com/mcp` that you sign in to with your Cinely
   account;
-- **skills** that teach Claude how to run a film from idea to finished
+- **skills** that teach the assistant how to run a film from idea to finished
   video, and a song to its music video: `short-film`, `film-by-pieces`,
   `series-episode` and `music-video`.
 
 ## Install
+
+**ChatGPT:** open
+[Cinely in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6af70b2762648191aa1a74900f1c41ee),
+install it, and sign in with your Cinely account. Then type `@Cinely` in a
+chat and describe the film you want.
 
 **Claude (chat) and Cowork** — plugins need a paid Claude plan:
 
@@ -53,7 +57,7 @@ Ask for a film in your own words:
 - "Draw my two characters first, then film them in three clips. I want to
   see each one."
 
-Claude tells you the price in credits before anything is made, shows you the
+The assistant tells you the price in credits before anything is made, shows you the
 script and the characters as a free preview, and starts the render only
 after you say yes. Rendering takes a few minutes; the finished film stays
 in your Cinely library, in the app and on the web.
@@ -102,7 +106,7 @@ characters, to show them to you in the chat.
 render your films and is stored in your Cinely account like any film made
 in the app. Character pictures given as links are copied to Cinely's
 storage so the film can be rendered. The connector does not read the rest
-of your conversation, your Claude memory or your files.
+of your conversation, your assistant's memory or your files.
 
 **Third parties.** Story text and character pictures are processed by the
 AI providers Cinely uses to write and render films, as described in the
@@ -113,7 +117,7 @@ delete them; the full policy covers account deletion.
 
 **Your controls.** You connect by signing in to Cinely and approving the
 access; you can disconnect at any time from your Cinely settings or from
-Claude, which ends the access immediately.
+Claude or ChatGPT, which ends the access immediately.
 
 **Contact.** <support@cinelyai.com>
 
